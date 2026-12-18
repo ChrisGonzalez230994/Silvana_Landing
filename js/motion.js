@@ -164,7 +164,9 @@
   const progress = $('#progress'), nav = $('#nav'), timeline = $('#timeline'), circles = $('#circles');
   const tls = $$('.tl'), stripImgs = $$('#strip .ph img');
   let lastY = scrollY, vel = 0, mqX = 0, groupW = track?.firstElementChild.offsetWidth || 1;
-  addEventListener('resize', () => { groupW = track?.firstElementChild.offsetWidth || 1; });
+  const measure = () => { groupW = track?.firstElementChild.offsetWidth || 1; };
+  addEventListener('resize', measure);
+  document.addEventListener('langchange', () => requestAnimationFrame(measure));
 
   const frame = t => {
     lenis?.raf(t);

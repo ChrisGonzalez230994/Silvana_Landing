@@ -4,45 +4,55 @@
   const CONFIG = {
     whatsapp: '390000000000',          // numero con prefisso internazionale, senza + né spazi
     whatsappLabel: '+39 000 000 0000', // come si mostra sul sito
-    zona: 'In presenza e online',      // zona in cui lavora
+    zona: {                            // zona in cui lavora, nelle tre lingue
+      it: 'In presenza e online',
+      en: 'In person and online',
+      es: 'Presencial y online',
+    },
   };
 
-  // ===== Recensioni reali delle clienti =====
+  // ===== Recensioni reali delle clienti (i testi sono in js/i18n.js, chiavi rv.1 … rv.12) =====
   const REVIEWS = [
-    { a: 'G', c: '#B98A73', s: 'Recensione Google', t: 'Il suo approccio è accogliente e mai giudicante: con lei impari a riconoscere i colori che ti valorizzano davvero, ma soprattutto a guardarti con occhi diversi, più consapevoli e più gentili.' },
-    { a: 'E', c: '#E8741E', s: 'Armocromia, viso e figura', t: 'Se negli anni impariamo a capire quali colori ci stanno meglio, lo stesso non è così scontato per le forme. Silvana in questo è stata veramente una guida chiara e professionale. Ha questo dono meraviglioso di metterti sin da subito a tuo agio e di farti sentire capita e ascoltata.' },
-    { a: '♥', c: '#6F5462', s: 'Messaggio di una cliente', t: 'Mi hai aiutato a trovare tra i vestiti che avevo già delle nuove combinazioni. Adesso quando apro l’armadio trovo vestiti che mi piacciono e che mi valorizzano. Grazie di cuore 🤍' },
-    { a: 'L', c: '#B5175C', s: 'Recensione Google', t: 'Rende il mondo della consulenza d’immagine alla portata di chiunque. Non è necessario essere appassionata di moda, anzi! Silvana ti dona gli strumenti per navigare nel mondo fashion con efficacia e consapevolezza.' },
-    { a: '♥', c: '#9A7B8A', s: 'Messaggio di una cliente', t: 'Con i tuoi consigli ho fatto un figurone un’altra volta! Mi sono sentita bella e per la prima volta apprezzo i complimenti perché mi sento esattamente come mi dicono! Grazie grazie grazie! 💜' },
-    { a: 'A', c: '#6B8798', s: 'Armocromia', t: 'La consulenza è stata piacevole e divertente, Silvana è stata scrupolosa e attenta. Consiglio di provare questa esperienza con lei!' },
-    { a: 'C', c: '#1D7FC1', s: 'Armocromia', t: 'Mi ha aiutato a comprendere non solo quello che mi poteva stare meglio, ma anche ad acquistare sicurezza nel fare shopping in modo consapevole… un valido aiuto per le persone un po’ “indecise” come me ☺️' },
-    { a: 'B', c: '#5E3B2E', s: 'Recensione Google', t: 'Ogni domanda, dubbio, incertezza vengono esposti senza mai l’impressione di essere giudicata. È come se ti cucisse su misura ciò che è adatto a te come persona, così alla prossima sessione di shopping potrai andare a colpo sicuro.' },
-    { a: '★', c: '#C98B6B', s: 'Colori, forme e stile', t: 'Con Silvana abbiamo fatto un bellissimo percorso sulla mia immagine. Competente ed empatica, la sua passione è travolgente. Il mio armadio lo sento sempre più mio e guardandomi allo specchio mi vedo sempre più bella!' },
-    { a: '★', c: '#D07A8A', s: 'Armocromia, body e facial shape', t: 'Non si è limitata a darmi nozioni teoriche, ma ha fatto in modo che le comprendessi appieno, mostrandomi anche in pratica come applicare i suoi consigli. Mi ha fatto sentire supportata e mai sola nel processo.' },
-    { a: '★', c: '#8E9C8A', s: 'Armocromia', t: 'Non avendo mai fatto una seduta di armocromia, struccata e coi capelli coperti è stato facile demoralizzarsi. Ma Silvana è stata bravissima nel farmi scoprire i colori e le forme che mi valorizzano, facendomi sentire tranquilla. Super competente, simpatica e soprattutto empatica!' },
-    { a: '★', c: '#A58AA0', s: 'Armocromia, viso e figura', t: 'Ho fatto la consulenza di armocromia, facial e body shape: è stata attenta, meticolosa, mi ha trasmesso sicurezza e passione. È la persona giusta che ti apre la porta verso questo mondo infinito. Grazie Silvana!' },
+    { a: 'G', c: '#B98A73', s: 'src.google' },
+    { a: 'E', c: '#E8741E', s: 'src.avf' },
+    { a: '♥', c: '#6F5462', s: 'src.msg' },
+    { a: 'L', c: '#B5175C', s: 'src.google' },
+    { a: '♥', c: '#9A7B8A', s: 'src.msg' },
+    { a: 'A', c: '#6B8798', s: 'src.armo' },
+    { a: 'C', c: '#1D7FC1', s: 'src.armo' },
+    { a: 'B', c: '#5E3B2E', s: 'src.google' },
+    { a: '★', c: '#C98B6B', s: 'src.cfs' },
+    { a: '★', c: '#D07A8A', s: 'src.abf' },
+    { a: '★', c: '#8E9C8A', s: 'src.armo' },
+    { a: '★', c: '#A58AA0', s: 'src.avf' },
   ];
   const SHOWN = 6;
 
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const t = (k, v) => window.I18N ? I18N.t(k, v) : k;
+  const lang = () => window.I18N ? I18N.lang : 'it';
   const waUrl = text => `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
   // config into page
-  $$('[data-wa]').forEach(a => { a.href = waUrl('Ciao Silvana! Vorrei informazioni sulle tue consulenze.'); a.target = '_blank'; a.rel = 'noopener'; });
+  const localize = () => {
+    $$('[data-wa]').forEach(a => { a.href = waUrl(t('wa.default')); a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-zona]').forEach(el => el.textContent = CONFIG.zona[lang()] || CONFIG.zona.it);
+  };
+  localize();
   $$('[data-wa-label]').forEach(el => el.textContent = CONFIG.whatsappLabel);
-  $$('[data-zona]').forEach(el => el.textContent = CONFIG.zona);
   $('#year').textContent = new Date().getFullYear();
 
   // reviews
   const rvBox = $('#reviews');
   rvBox.innerHTML = REVIEWS.map((r, i) => `
     <figure class="rv reveal${i >= SHOWN ? ' hidden' : ''}" style="--d:${(i % 3) * 120}">
-      <div class="st" aria-label="5 stelle su 5">★★★★★</div>
-      <blockquote><p>${esc(r.t)}</p></blockquote>
-      <figcaption class="who"><span class="av" style="background:${r.c}" aria-hidden="true">${esc(r.a)}</span>${esc(r.s)}</figcaption>
+      <div class="st" role="img" data-i18n-attr="aria-label:rec.stars">★★★★★</div>
+      <blockquote><p data-i18n="rv.${i + 1}"></p></blockquote>
+      <figcaption class="who"><span class="av" style="background:${r.c}" aria-hidden="true">${esc(r.a)}</span><span data-i18n="${r.s}"></span></figcaption>
     </figure>`).join('');
+  window.I18N?.translate(rvBox);
   const moreBtn = $('#moreReviews');
   if (REVIEWS.length <= SHOWN) moreBtn.parentElement.remove();
   moreBtn?.addEventListener('click', () => {
@@ -59,7 +69,7 @@
   // nav: shadow, mobile menu, active link
   const nav = $('#nav'), burger = $('#burger');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
-  const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu'); };
+  const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', t(open ? 'nav.close' : 'nav.open')); };
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -73,14 +83,17 @@
   const root = document.documentElement, blob = $('#blob'), seasonName = $('#seasonName'), reset = $('#seasonReset');
   const swatches = $$('#seasons button[data-n]');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  const DEFAULT_LABEL = seasonName.textContent;
   let themingTimer;
+  const seasonLabel = () => {
+    const key = root.dataset.season;
+    seasonName.textContent = key ? t('hero.palette', { n: t('season.' + key) }) : t('hero.seasonHint');
+  };
   const applySeason = (key, animate = true, ev) => {
     const run = () => {
       if (key) root.dataset.season = key; else delete root.dataset.season;
       swatches.forEach(x => x.setAttribute('aria-pressed', x.dataset.n.toLowerCase() === key));
       const active = swatches.find(x => x.dataset.n.toLowerCase() === key);
-      seasonName.textContent = active ? `Palette ${active.dataset.n}` : DEFAULT_LABEL;
+      seasonLabel();
       reset.hidden = !key;
       blob.style.background = '';
       metaTheme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -111,16 +124,65 @@
   reset.addEventListener('click', e => applySeason(null, true, e));
   try { const saved = localStorage.getItem('season'); if (swatches.some(x => x.dataset.n.toLowerCase() === saved)) applySeason(saved, false); } catch (e) { /* storage not available */ }
 
-  // gallery arrows
+  // gallery: loops forever, drifts on its own and pauses while someone is looking or touching
   const strip = $('#strip');
-  const step = dir => { const f = strip.querySelector('figure'); strip.scrollBy({ left: dir * (f.offsetWidth + 22), behavior: 'smooth' }); };
+  const originals = [...strip.children];
+  for (let k = 0; k < 2; k++) originals.forEach(f => {
+    const c = f.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.classList.add('clone');
+    c.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('data-i18n-attr'); });
+    strip.append(c);
+  });
+  const loopW = () => strip.children[originals.length].offsetLeft - originals[0].offsetLeft;
+  let pauseUntil = 0;
+  const pause = (ms = 4000) => { pauseUntil = performance.now() + ms; };
+  const step = dir => {
+    pause(5000);
+    const f = strip.querySelector('figure'), w = loopW();
+    const d = f.offsetWidth + (parseFloat(getComputedStyle(strip).columnGap) || 22);
+    if (dir < 0 && strip.scrollLeft < d) strip.scrollLeft += w;
+    if (dir > 0 && strip.scrollLeft >= w) strip.scrollLeft -= w;
+    strip.scrollBy({ left: dir * d, behavior: 'smooth' });
+  };
   $('#prev').addEventListener('click', () => step(-1));
   $('#next').addEventListener('click', () => step(1));
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    strip.classList.add('auto');
+    const SPEED = 38; // px per second
+    let x = 0, speed = 0, last = performance.now(), hover = false, visible = false, lastSet = -1;
+    ['pointerdown', 'wheel', 'touchstart', 'touchmove'].forEach(ev => strip.addEventListener(ev, () => pause(), { passive: true }));
+    strip.addEventListener('pointermove', e => { if (e.buttons) pause(); }, { passive: true });
+    strip.addEventListener('mouseenter', () => { hover = true; });
+    strip.addEventListener('mouseleave', () => { hover = false; pause(800); });
+    strip.addEventListener('focusin', () => { hover = true; });
+    strip.addEventListener('focusout', () => { hover = false; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(strip);
+    const tick = now => {
+      const dt = Math.min(64, now - last); last = now;
+      if (visible && !document.hidden) {
+        const cur = strip.scrollLeft;
+        if (lastSet < 0 || Math.abs(cur - lastSet) > 1.5) x = cur; // someone else moved it
+        const target = hover || now < pauseUntil ? 0 : SPEED;
+        speed += (target - speed) * Math.min(1, dt / 400);
+        if (speed > .5) {
+          x += speed * dt / 1000;
+          const w = loopW();
+          if (x >= w) x -= w;
+          strip.scrollLeft = x;
+          lastSet = strip.scrollLeft;
+        } else lastSet = -1;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   // "Chiedi info" on the full path card preselects the service
   $$('[data-servizio]').forEach(a => a.addEventListener('click', () => {
-    $$('#chips input').forEach(i => { if (i.value === a.dataset.servizio) i.checked = true; });
+    $$('#chips input').forEach(i => { if (i.id === a.dataset.servizio) i.checked = true; });
   }));
 
   // form → WhatsApp
@@ -132,11 +194,20 @@
     if (!n) { nome.setAttribute('aria-invalid', 'true'); nome.focus(); return; }
     const servizi = $$('#chips input:checked').map(i => i.value);
     const msg = $('#messaggio').value.trim();
-    let text = `Ciao Silvana! Sono ${n}.`;
-    if (servizi.length) text += `\nMi interessa: ${servizi.join(', ')}.`;
-    text += `\nModalità: ${$('#modalita').value}.`;
+    let text = t('wa.hi', { n });
+    if (servizi.length) text += '\n' + t('wa.int', { s: servizi.join(', ') });
+    text += '\n' + t('wa.mod', { m: $('#modalita').value });
     if (msg) text += `\n${msg}`;
     window.open(waUrl(text), '_blank', 'noopener');
     form.reset();
+  });
+
+  seasonLabel();
+
+  // language switch: refresh what JavaScript writes
+  document.addEventListener('langchange', () => {
+    localize();
+    seasonLabel();
+    burger.setAttribute('aria-label', t(nav.classList.contains('open') ? 'nav.close' : 'nav.open'));
   });
 }
