@@ -69,17 +69,32 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(l => { const s = $(l.getAttribute('href')); if (s) spy.observe(s); });
 
-  // seasons: tint the hero circle
-  const blob = $('#blob'), seasonName = $('#seasonName');
-  $$('#seasons button').forEach(b => {
-    const pick = () => {
-      $$('#seasons button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      blob.style.background = b.dataset.c;
-      seasonName.textContent = b.dataset.n;
-    };
-    b.addEventListener('mouseenter', pick);
-    b.addEventListener('click', pick);
+  // seasons: the chosen palette recolours the whole page (see html[data-season] in the CSS)
+  const root = document.documentElement, blob = $('#blob'), seasonName = $('#seasonName'), reset = $('#seasonReset');
+  const swatches = $$('#seasons button[data-n]');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const DEFAULT_LABEL = seasonName.textContent;
+  let themingTimer;
+  const applySeason = (key, animate = true) => {
+    if (animate) { root.classList.add('theming'); clearTimeout(themingTimer); themingTimer = setTimeout(() => root.classList.remove('theming'), 800); }
+    if (key) root.dataset.season = key; else delete root.dataset.season;
+    swatches.forEach(x => x.setAttribute('aria-pressed', x.dataset.n.toLowerCase() === key));
+    const active = swatches.find(x => x.dataset.n.toLowerCase() === key);
+    seasonName.textContent = active ? `Palette ${active.dataset.n}` : DEFAULT_LABEL;
+    reset.hidden = !key;
+    blob.style.background = '';
+    metaTheme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    try { key ? localStorage.setItem('season', key) : localStorage.removeItem('season'); } catch (e) { /* storage not available */ }
+  };
+  swatches.forEach(b => {
+    const key = b.dataset.n.toLowerCase();
+    b.addEventListener('click', () => applySeason(root.dataset.season === key ? null : key));
+    // hover previews the colour on the hero circle only
+    b.addEventListener('mouseenter', () => { if (root.dataset.season !== key) blob.style.background = b.dataset.c; });
+    b.addEventListener('mouseleave', () => { blob.style.background = ''; });
   });
+  reset.addEventListener('click', () => applySeason(null));
+  try { const saved = localStorage.getItem('season'); if (swatches.some(x => x.dataset.n.toLowerCase() === saved)) applySeason(saved, false); } catch (e) { /* storage not available */ }
 
   // gallery arrows
   const strip = $('#strip');

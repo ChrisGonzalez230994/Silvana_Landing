@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Allura&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Silvana Mascagni, torna all'inizio">Silvana</a>
+    <a class="logo" href="#top" aria-label="Silvana Mascagni, torna all'inizio">S<b>·</b>Mascagni</a>
     <nav aria-label="Menu principale">
       <ul class="menu" id="menu">
         <li><a href="#chi-sono">Chi sono</a></li>
@@ -58,12 +58,13 @@
       <a class="btn" href="#contatti">Prenota una consulenza</a>
       <a class="link" href="#servizi">Scopri i servizi</a>
     </div>
-    <div class="seasons" id="seasons" role="group" aria-label="Le quattro stagioni dell'armocromia">
+    <div class="seasons" id="seasons" role="group" aria-label="Scegli una stagione: la pagina cambia colori">
       <button type="button" data-c="#F3C9A8" data-n="Primavera" aria-pressed="false" aria-label="Primavera"><i style="background:#F3C9A8"></i><i style="background:#9BC9A0"></i><i style="background:#F5D76E"></i><i style="background:#E98B78"></i></button>
       <button type="button" data-c="#C9D5E3" data-n="Estate" aria-pressed="false" aria-label="Estate"><i style="background:#C9D5E3"></i><i style="background:#D8A8BC"></i><i style="background:#9FB7C9"></i><i style="background:#B8A6CF"></i></button>
       <button type="button" data-c="#E3B98B" data-n="Autunno" aria-pressed="false" aria-label="Autunno"><i style="background:#E3B98B"></i><i style="background:#A9622E"></i><i style="background:#7C7A3A"></i><i style="background:#C98B3B"></i></button>
       <button type="button" data-c="#C7C3D9" data-n="Inverno" aria-pressed="false" aria-label="Inverno"><i style="background:#C7C3D9"></i><i style="background:#1F2A5A"></i><i style="background:#B3164B"></i><i style="background:#0E6B5C"></i></button>
-      <span class="label" id="seasonName" aria-live="polite">Che stagione sei?</span>
+      <span class="label" id="seasonName" aria-live="polite">Che stagione sei? Scegli i tuoi colori</span>
+      <button type="button" class="reset" id="seasonReset" hidden>Torna alla palette originale</button>
     </div>
   </div>
   <div class="circles reveal" aria-hidden="true">
@@ -100,12 +101,12 @@
   <div class="wrap">
     <div class="head reveal"><span class="tag">Servizi</span><h2 class="light" id="serv-title">qui per <span class="script">valorizzarti</span></h2><p>Ogni consulenza è su misura: puoi sceglierne una o costruire con me un percorso completo.</p></div>
     <div class="grid">
-      <article class="card reveal" style="--c:var(--pesca)"><div class="orb"><img src="img/palette.jpg" alt="" loading="lazy" width="348" height="348"></div><h3>Armocromia</h3><p>Con i teli colore scopriamo la tua stagione e i colori “amici” che illuminano il tuo viso.</p><ul><li>Analisi con teli colore</li><li>La tua palette personale</li></ul></article>
-      <article class="card reveal" style="--c:var(--salvia)"><div class="orb"><img src="img/viso.jpg" alt="" loading="lazy" width="736" height="875"></div><h3>Analisi del viso</h3><p>Forme e proporzioni per capire quali tagli di capelli, acconciature, scolli e gioielli ti valorizzano.</p><ul><li>Facial shape</li><li>Balance point</li></ul></article>
-      <article class="card reveal" style="--c:var(--sabbia)"><div class="orb"><img src="img/figura.jpg" alt="" loading="lazy" width="736" height="965"></div><h3>Forme del corpo</h3><p>Proporzioni, baricentro e volumi della figura: i capi e i tagli che esaltano il tuo corpo.</p><ul><li>Body shape</li><li>Linee guida pratiche</li></ul></article>
-      <article class="card reveal" style="--c:var(--salvia)"><div class="orb"><img src="img/accessori.jpg" alt="" loading="lazy" width="736" height="980"></div><h3>Accessori</h3><p>Come utilizzare gli accessori per esaltare i tuoi punti di forza e con che logica sceglierli.</p></article>
-      <article class="card reveal" style="--c:var(--pesca)"><div class="orb"><img src="img/riordino.jpg" alt="" loading="lazy" width="736" height="1061"></div><h3>Armadio &amp; personal shopper</h3><p>Nuove combinazioni con quello che hai già e uno shopping consapevole, a colpo sicuro.</p></article>
-      <article class="card feature reveal" style="--c:#8a6a7a"><span class="script">percorso completo</span><h3>Colori, forme e stile</h3><ul><li>Armocromia</li><li>Analisi del viso e della figura</li><li>Stile personale</li></ul><a class="btn pesca" href="#contatti" data-servizio="Percorso completo">Chiedi info</a></article>
+      <article class="card reveal" style="--c:var(--accent)"><div class="orb"><img src="img/palette.jpg" alt="" loading="lazy" width="348" height="348"></div><h3>Armocromia</h3><p>Con i teli colore scopriamo la tua stagione e i colori “amici” che illuminano il tuo viso.</p><ul><li>Analisi con teli colore</li><li>La tua palette personale</li></ul></article>
+      <article class="card reveal" style="--c:var(--soft-1)"><div class="orb"><img src="img/viso.jpg" alt="" loading="lazy" width="736" height="875"></div><h3>Analisi del viso</h3><p>Forme e proporzioni per capire quali tagli di capelli, acconciature, scolli e gioielli ti valorizzano.</p><ul><li>Facial shape</li><li>Balance point</li></ul></article>
+      <article class="card reveal" style="--c:var(--soft-2)"><div class="orb"><img src="img/figura.jpg" alt="" loading="lazy" width="736" height="965"></div><h3>Forme del corpo</h3><p>Proporzioni, baricentro e volumi della figura: i capi e i tagli che esaltano il tuo corpo.</p><ul><li>Body shape</li><li>Linee guida pratiche</li></ul></article>
+      <article class="card reveal" style="--c:var(--soft-1)"><div class="orb"><img src="img/accessori.jpg" alt="" loading="lazy" width="736" height="980"></div><h3>Accessori</h3><p>Come utilizzare gli accessori per esaltare i tuoi punti di forza e con che logica sceglierli.</p></article>
+      <article class="card reveal" style="--c:var(--accent)"><div class="orb"><img src="img/riordino.jpg" alt="" loading="lazy" width="736" height="1061"></div><h3>Armadio &amp; personal shopper</h3><p>Nuove combinazioni con quello che hai già e uno shopping consapevole, a colpo sicuro.</p></article>
+      <article class="card feature reveal" style="--c:var(--feature)"><span class="script">percorso completo</span><h3>Colori, forme e stile</h3><ul><li>Armocromia</li><li>Analisi del viso e della figura</li><li>Stile personale</li></ul><a class="btn pesca" href="#contatti" data-servizio="Percorso completo">Chiedi info</a></article>
     </div>
     <p class="note reveal">In presenza o online: scrivimi per durata, modalità e disponibilità.</p>
   </div>
@@ -187,7 +188,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo">Silvana</span>
+    <span class="logo">S<b>·</b>Mascagni</span>
     <p>Silvana Mascagni · Consulente d'immagine &amp; personal shopper</p>
     <nav aria-label="Link a piè di pagina"><a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi</a><a href="#consulenze">Consulenze</a><a href="#contatti">Contatti</a><a href="https://www.instagram.com/silvana_mascagni" target="_blank" rel="noopener">Instagram</a></nav>
     <p class="credit">© <span id="year">2026</span> Silvana Mascagni · Sito realizzato da <a href="https://lumendevestudio.com" target="_blank" rel="noopener">Lumen Estudio</a></p>
