@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Allura&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/motion.css">
+<script>{const d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('intro'))d.classList.add('seen')}catch(e){}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Silvana Mascagni · Consulente d'immagine & personal shopper",
 "description":"Armocromia, analisi del viso e della figura, accessori, cambio armadio e personal shopper.",
@@ -26,6 +27,8 @@
 </script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><div class="word"><span style="--i:0">S</span><span style="--i:1">&nbsp;</span><span style="--i:2">·</span><span style="--i:3">&nbsp;</span><span style="--i:4">M</span><span style="--i:5">a</span><span style="--i:6">s</span><span style="--i:7">c</span><span style="--i:8">a</span><span style="--i:9">g</span><span style="--i:10">n</span><span style="--i:11">i</span></div><div class="dots"><i style="--i:0;background:#F3C9A8"></i><i style="--i:1;background:#C9D5E3"></i><i style="--i:2;background:#E3B98B"></i><i style="--i:3;background:#C7C3D9"></i></div></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 
 <header class="nav" id="nav">
@@ -41,7 +44,7 @@
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
-    <a class="btn" href="#contatti">Prenota</a>
+    <a class="btn" href="#contatti" data-magnetic>Prenota</a>
     <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -50,45 +53,52 @@
 
 <!-- HERO -->
 <section class="wrap hero" id="top" aria-labelledby="hero-title">
-  <div class="reveal">
-    <span class="tag">Consulente d'immagine &amp; personal shopper</span>
-    <h1 class="light" id="hero-title">Il tuo mondo <span class="script">a colori</span></h1>
-    <p class="lead">Armocromia, analisi del viso e della figura, stile personale. Ti accompagno a scoprire i colori e le forme che ti valorizzano davvero.</p>
-    <div class="ctas">
-      <a class="btn" href="#contatti">Prenota una consulenza</a>
+  <div>
+    <span class="tag" data-intro style="--d:200">Consulente d'immagine &amp; personal shopper</span>
+    <h1 class="light" id="hero-title"><span class="w"><span style="--d:300">Il</span></span> <span class="w"><span style="--d:380">tuo</span></span> <span class="w"><span style="--d:460">mondo</span></span> <span class="script">a colori</span></h1>
+    <p class="lead" data-intro style="--d:900">Armocromia, analisi del viso e della figura, stile personale. Ti accompagno a scoprire i colori e le forme che ti valorizzano davvero.</p>
+    <div class="ctas" data-intro style="--d:1100">
+      <a class="btn" href="#contatti" data-magnetic>Prenota una consulenza</a>
       <a class="link" href="#servizi">Scopri i servizi</a>
     </div>
-    <div class="seasons" id="seasons" role="group" aria-label="Scegli una stagione: la pagina cambia colori">
-      <button type="button" data-c="#F3C9A8" data-n="Primavera" aria-pressed="false" aria-label="Primavera"><i style="background:#F3C9A8"></i><i style="background:#9BC9A0"></i><i style="background:#F5D76E"></i><i style="background:#E98B78"></i></button>
-      <button type="button" data-c="#C9D5E3" data-n="Estate" aria-pressed="false" aria-label="Estate"><i style="background:#C9D5E3"></i><i style="background:#D8A8BC"></i><i style="background:#9FB7C9"></i><i style="background:#B8A6CF"></i></button>
-      <button type="button" data-c="#E3B98B" data-n="Autunno" aria-pressed="false" aria-label="Autunno"><i style="background:#E3B98B"></i><i style="background:#A9622E"></i><i style="background:#7C7A3A"></i><i style="background:#C98B3B"></i></button>
-      <button type="button" data-c="#C7C3D9" data-n="Inverno" aria-pressed="false" aria-label="Inverno"><i style="background:#C7C3D9"></i><i style="background:#1F2A5A"></i><i style="background:#B3164B"></i><i style="background:#0E6B5C"></i></button>
+    <div class="seasons" id="seasons" data-intro style="--d:1300" role="group" aria-label="Scegli una stagione: la pagina cambia colori">
+      <button type="button" style="--i:1" data-c="#F3C9A8" data-n="Primavera" aria-pressed="false" aria-label="Primavera"><i style="background:#F3C9A8"></i><i style="background:#9BC9A0"></i><i style="background:#F5D76E"></i><i style="background:#E98B78"></i></button>
+      <button type="button" style="--i:2" data-c="#C9D5E3" data-n="Estate" aria-pressed="false" aria-label="Estate"><i style="background:#C9D5E3"></i><i style="background:#D8A8BC"></i><i style="background:#9FB7C9"></i><i style="background:#B8A6CF"></i></button>
+      <button type="button" style="--i:3" data-c="#E3B98B" data-n="Autunno" aria-pressed="false" aria-label="Autunno"><i style="background:#E3B98B"></i><i style="background:#A9622E"></i><i style="background:#7C7A3A"></i><i style="background:#C98B3B"></i></button>
+      <button type="button" style="--i:4" data-c="#C7C3D9" data-n="Inverno" aria-pressed="false" aria-label="Inverno"><i style="background:#C7C3D9"></i><i style="background:#1F2A5A"></i><i style="background:#B3164B"></i><i style="background:#0E6B5C"></i></button>
       <span class="label" id="seasonName" aria-live="polite">Che stagione sei? Scegli i tuoi colori</span>
       <button type="button" class="reset" id="seasonReset" hidden>Torna alla palette originale</button>
     </div>
+    <div class="scroll-cue" data-intro style="--d:1600" aria-hidden="true"><i></i>Scorri</div>
   </div>
-  <div class="circles reveal" aria-hidden="true">
-    <div class="blob" id="blob"></div>
-    <div class="photo"><img src="img/silvana.jpg" alt="" width="350" height="350" fetchpriority="high"></div>
-    <div class="photo2"><img src="img/palette.jpg" alt="" width="348" height="348"></div>
-    <div class="say light">Piacere,<span class="script">Silvana</span></div>
+  <div class="circles" id="circles" aria-hidden="true" data-cursor="Ciao!">
+    <div class="layer" data-depth="10"><div class="blob" id="blob"></div></div>
+    <div class="layer" data-depth="-18"><div class="photo"><img src="img/silvana.jpg" alt="" width="350" height="350" fetchpriority="high"></div></div>
+    <div class="layer" data-depth="28"><div class="photo2"><img src="img/palette.jpg" alt="" width="348" height="348"></div></div>
+    <div class="layer" data-depth="6"><div class="say light">Piacere,<span class="script">Silvana</span></div></div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee">
+    <div class="group"><span>Armocromia</span><i style="background:var(--accent)"></i><span class="s">colori</span><i style="background:var(--soft-1)"></i><span>Analisi del viso</span><i style="background:var(--brand)"></i><span class="s">forme</span><i style="background:var(--accent-dark)"></i><span>Body shape</span><i style="background:var(--soft-2)"></i><span class="s">stile</span><i style="background:var(--accent)"></i><span>Personal shopper</span><i style="background:var(--soft-1)"></i></div>
+  </div>
+</div>
 
 <!-- CHI SONO -->
 <section id="chi-sono" aria-labelledby="chi-title">
   <div class="wrap intro">
-    <div class="circleTitle reveal">
+    <div class="circleTitle reveal" data-reveal="scale">
       <div class="bg"></div>
       <img src="img/diploma.jpg" alt="Diploma di consulente di immagine &amp; personal shopper Advanced, Italian Image Institute, 2024" width="350" height="350" loading="lazy">
       <h2 class="light" id="chi-title">il valore della <span class="script">professionalità</span></h2>
     </div>
     <div>
       <span class="tag reveal">Chi sono</span>
-      <p class="big lined reveal">Amo ridere, il mio mondo è a <b>colori</b> e cerco il bello in tutto ciò che mi circonda.</p>
-      <p class="big hline reveal" style="margin-top:3rem">Scoprire l'<b>unicità</b> che risiede in ognuno di noi è la mia passione: è così che mi sono innamorata della consulenza d'immagine.</p>
+      <p class="big lined reveal" data-reveal="right">Amo ridere, il mio mondo è a <b>colori</b> e cerco il bello in tutto ciò che mi circonda.</p>
+      <p class="big hline reveal" data-reveal="right" style="margin-top:3rem">Scoprire l'<b>unicità</b> che risiede in ognuno di noi è la mia passione: è così che mi sono innamorata della consulenza d'immagine.</p>
       <p class="reveal" style="margin-top:2rem">La consulente d'immagine ti valorizza e ti guida nel mettere in risalto i punti di forza (che ci sono sempre!). È proprio questo che mi entusiasma: prendermi cura di chi ho davanti, facendo scoprire nuovi lati di sé da <b>amare</b>.</p>
-      <div class="diploma reveal">
+      <div class="diploma reveal" data-reveal="scale">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
         <p><small>Diploma Advanced · 2024</small>Consulente di immagine &amp; personal shopper<br><i>Italian Image Institute di Rossella Migliaccio</i></p>
       </div>
@@ -100,13 +110,13 @@
 <section id="servizi" class="services" aria-labelledby="serv-title">
   <div class="wrap">
     <div class="head reveal"><span class="tag">Servizi</span><h2 class="light" id="serv-title">qui per <span class="script">valorizzarti</span></h2><p>Ogni consulenza è su misura: puoi sceglierne una o costruire con me un percorso completo.</p></div>
-    <div class="grid">
+    <div class="grid" data-stagger="110">
       <article class="card reveal" style="--c:var(--accent)"><div class="orb"><img src="img/palette.jpg" alt="" loading="lazy" width="348" height="348"></div><h3>Armocromia</h3><p>Con i teli colore scopriamo la tua stagione e i colori “amici” che illuminano il tuo viso.</p><ul><li>Analisi con teli colore</li><li>La tua palette personale</li></ul></article>
       <article class="card reveal" style="--c:var(--soft-1)"><div class="orb"><img src="img/viso.jpg" alt="" loading="lazy" width="736" height="875"></div><h3>Analisi del viso</h3><p>Forme e proporzioni per capire quali tagli di capelli, acconciature, scolli e gioielli ti valorizzano.</p><ul><li>Facial shape</li><li>Balance point</li></ul></article>
       <article class="card reveal" style="--c:var(--soft-2)"><div class="orb"><img src="img/figura.jpg" alt="" loading="lazy" width="736" height="965"></div><h3>Forme del corpo</h3><p>Proporzioni, baricentro e volumi della figura: i capi e i tagli che esaltano il tuo corpo.</p><ul><li>Body shape</li><li>Linee guida pratiche</li></ul></article>
       <article class="card reveal" style="--c:var(--soft-1)"><div class="orb"><img src="img/accessori.jpg" alt="" loading="lazy" width="736" height="980"></div><h3>Accessori</h3><p>Come utilizzare gli accessori per esaltare i tuoi punti di forza e con che logica sceglierli.</p></article>
       <article class="card reveal" style="--c:var(--accent)"><div class="orb"><img src="img/riordino.jpg" alt="" loading="lazy" width="736" height="1061"></div><h3>Armadio &amp; personal shopper</h3><p>Nuove combinazioni con quello che hai già e uno shopping consapevole, a colpo sicuro.</p></article>
-      <article class="card feature reveal" style="--c:var(--feature)"><span class="script">percorso completo</span><h3>Colori, forme e stile</h3><ul><li>Armocromia</li><li>Analisi del viso e della figura</li><li>Stile personale</li></ul><a class="btn pesca" href="#contatti" data-servizio="Percorso completo">Chiedi info</a></article>
+      <article class="card feature reveal" style="--c:var(--feature)"><span class="script">percorso completo</span><h3>Colori, forme e stile</h3><ul><li>Armocromia</li><li>Analisi del viso e della figura</li><li>Stile personale</li></ul><a class="btn pesca" data-magnetic href="#contatti" data-servizio="Percorso completo">Chiedi info</a></article>
     </div>
     <p class="note reveal">In presenza o online: scrivimi per durata, modalità e disponibilità.</p>
   </div>
@@ -116,7 +126,7 @@
 <section id="come-lavoro" aria-labelledby="come-title">
   <div class="wrap">
     <div class="head reveal"><span class="tag">Come lavoro</span><h2 class="light" id="come-title">passo dopo <span class="script">passo</span></h2><p>Un approccio accogliente e mai giudicante, con consigli pratici da usare subito.</p></div>
-    <ol class="timeline">
+    <ol class="timeline" id="timeline">
       <li class="tl reveal"><div class="side"><div class="n">uno</div><h3>Ci conosciamo</h3><p>Mi scrivi su WhatsApp, mi racconti di te e scegliamo insieme la consulenza giusta.</p></div></li>
       <li class="tl reveal"><div class="side"><div class="n">due</div><h3>L'incontro</h3><p>Ti spiego in modo semplice cosa analizzo e perché, in un clima sereno in cui sentirti a tuo agio.</p></div></li>
       <li class="tl reveal"><div class="side"><div class="n">tre</div><h3>Le scoperte</h3><p>Colori, forme e proporzioni: non solo teoria, ti mostro in pratica come applicare ogni consiglio.</p></div></li>
@@ -131,7 +141,7 @@
     <div class="head reveal"><span class="tag">Le consulenze</span><h2 class="light" id="cons-title">momenti <span class="script">dal vivo</span></h2></div>
     <div class="arrows"><button type="button" id="prev" aria-label="Foto precedente">←</button><button type="button" id="next" aria-label="Foto successiva">→</button></div>
   </div>
-  <div class="strip" id="strip" tabindex="0" aria-label="Galleria delle consulenze">
+  <div class="strip" id="strip" tabindex="0" data-cursor="Trascina" aria-label="Galleria delle consulenze">
     <figure><div class="ph"><img src="img/viso.jpg" alt="Silvana misura il viso di una cliente con il metro" loading="lazy" width="736" height="875"></div><figcaption>Analisi del viso<small>Quali tagli di capelli sono più valorizzanti</small></figcaption></figure>
     <figure><div class="ph"><img src="img/balance.jpg" alt="Silvana individua il balance point di una cliente" loading="lazy" width="736" height="956"></div><figcaption>Balance point<small>Dove posizionare scolli, collane e accessori</small></figcaption></figure>
     <figure><div class="ph"><img src="img/figura.jpg" alt="Silvana misura le proporzioni del corpo con il metro" loading="lazy" width="736" height="965"></div><figcaption>Forme del corpo<small>Proporzioni, baricentro e volumi</small></figcaption></figure>
@@ -162,7 +172,7 @@
         <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg></span><span data-zona></span></li>
       </ul>
     </div>
-    <form class="form reveal" id="waForm" novalidate>
+    <form class="form reveal" data-reveal="right" id="waForm" novalidate>
       <div class="row">
         <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="given-name" required placeholder="Il tuo nome"><span class="err">Scrivi il tuo nome, per favore.</span></div>
         <div class="f"><label for="modalita">Modalità</label><select id="modalita" name="modalita"><option>In presenza</option><option>Online</option><option>Non so ancora</option></select></div>
@@ -178,7 +188,7 @@
         </div>
       </fieldset>
       <div class="f"><label for="messaggio">Raccontami di te</label><textarea id="messaggio" name="messaggio" rows="3" placeholder="Cosa ti piacerebbe scoprire?"></textarea></div>
-      <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Invia su WhatsApp</button>
+      <button class="btn" type="submit" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Invia su WhatsApp</button>
       <p class="fine">Si aprirà WhatsApp con il messaggio pronto: basta premere invia.</p>
     </form>
   </div>
@@ -195,10 +205,12 @@
   </div>
 </footer>
 
-<a class="float-wa" href="#" data-wa aria-label="Scrivimi su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></a>
+<a class="float-wa" data-magnetic href="#" data-wa aria-label="Scrivimi su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></symbol></svg>
 
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

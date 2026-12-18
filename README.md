@@ -7,6 +7,8 @@ Direzione visiva "Palette" (bozza B in `bocetos/`).
 - `index.html` — la pagina
 - `css/styles.css` — stili (palette crema, pesca, salvia, sabbia, prugna)
 - `js/main.js` — configurazione, recensioni, menu, galleria e modulo → WhatsApp
+- `css/motion.css`, `js/motion.js` — animazioni: intro, cursore, scroll fluido, parallasse, transizioni
+- `js/vendor/lenis.min.js` — scroll fluido (Lenis 1.3.30, licenza MIT)
 - `img/` — foto, favicon e immagine di anteprima (`og.jpg`)
 - `bocetos/` — le tre bozze iniziali (A Atelier, B Palette, C Prugna)
 

@@ -38,7 +38,7 @@
   // reviews
   const rvBox = $('#reviews');
   rvBox.innerHTML = REVIEWS.map((r, i) => `
-    <figure class="rv reveal${i >= SHOWN ? ' hidden' : ''}">
+    <figure class="rv reveal${i >= SHOWN ? ' hidden' : ''}" style="--d:${(i % 3) * 120}">
       <div class="st" aria-label="5 stelle su 5">★★★★★</div>
       <blockquote><p>${esc(r.t)}</p></blockquote>
       <figcaption class="who"><span class="av" style="background:${r.c}" aria-hidden="true">${esc(r.a)}</span>${esc(r.s)}</figcaption>
@@ -75,25 +75,40 @@
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   const DEFAULT_LABEL = seasonName.textContent;
   let themingTimer;
-  const applySeason = (key, animate = true) => {
+  const applySeason = (key, animate = true, ev) => {
+    const run = () => {
+      if (key) root.dataset.season = key; else delete root.dataset.season;
+      swatches.forEach(x => x.setAttribute('aria-pressed', x.dataset.n.toLowerCase() === key));
+      const active = swatches.find(x => x.dataset.n.toLowerCase() === key);
+      seasonName.textContent = active ? `Palette ${active.dataset.n}` : DEFAULT_LABEL;
+      reset.hidden = !key;
+      blob.style.background = '';
+      metaTheme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+      try { key ? localStorage.setItem('season', key) : localStorage.removeItem('season'); } catch (e) { /* storage not available */ }
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate && ev && document.startViewTransition && !calm) {
+      // the new palette spreads from the swatch like a drop of colour
+      let x = ev.clientX, y = ev.clientY;
+      if (!x && !y) { const r = ev.currentTarget.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(run).ready.then(() => {
+        root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+      });
+      return;
+    }
     if (animate) { root.classList.add('theming'); clearTimeout(themingTimer); themingTimer = setTimeout(() => root.classList.remove('theming'), 800); }
-    if (key) root.dataset.season = key; else delete root.dataset.season;
-    swatches.forEach(x => x.setAttribute('aria-pressed', x.dataset.n.toLowerCase() === key));
-    const active = swatches.find(x => x.dataset.n.toLowerCase() === key);
-    seasonName.textContent = active ? `Palette ${active.dataset.n}` : DEFAULT_LABEL;
-    reset.hidden = !key;
-    blob.style.background = '';
-    metaTheme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
-    try { key ? localStorage.setItem('season', key) : localStorage.removeItem('season'); } catch (e) { /* storage not available */ }
+    run();
   };
   swatches.forEach(b => {
     const key = b.dataset.n.toLowerCase();
-    b.addEventListener('click', () => applySeason(root.dataset.season === key ? null : key));
+    b.addEventListener('click', e => applySeason(root.dataset.season === key ? null : key, true, e));
     // hover previews the colour on the hero circle only
     b.addEventListener('mouseenter', () => { if (root.dataset.season !== key) blob.style.background = b.dataset.c; });
     b.addEventListener('mouseleave', () => { blob.style.background = ''; });
   });
-  reset.addEventListener('click', () => applySeason(null));
+  reset.addEventListener('click', e => applySeason(null, true, e));
   try { const saved = localStorage.getItem('season'); if (swatches.some(x => x.dataset.n.toLowerCase() === saved)) applySeason(saved, false); } catch (e) { /* storage not available */ }
 
   // gallery arrows
