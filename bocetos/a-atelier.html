@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto A · Atelier — Silvana Mascagni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Quicksand:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F7F4EF; --pesca:#ECD2B2; --salvia:#C9DAD6; --sabbia:#E2DAD0; --prugna:#6F5462; --ink:#3B2E35;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Quicksand',system-ui,sans-serif; --script:'Mrs Saint Delafield',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--prugna)}
+.script{font-family:var(--script);font-weight:400;color:var(--prugna);line-height:.8}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.8rem;border-radius:999px;background:var(--prugna);color:var(--crema);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:.35s}
+.btn:hover{background:var(--ink);gap:1.2rem}
+.btn.ghost{background:transparent;color:var(--prugna);border:1px solid var(--prugna)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding:1.3rem 0;transition:.4s}
+nav.scrolled{background:rgba(247,244,239,.88);backdrop-filter:blur(10px);padding:.8rem 0;box-shadow:0 1px 0 rgba(111,84,98,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--script);font-size:2.4rem;color:var(--prugna);line-height:1}
+nav ul{display:flex;gap:2.4rem;list-style:none;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:.3s}
+nav ul a:hover::after{width:100%}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:120px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw}
+.hero h1{font-size:clamp(4rem,10vw,9.5rem)}
+.hero h1 em{font-style:italic;font-weight:300}
+.hero .script{font-size:clamp(5rem,12vw,11rem);display:block;margin:-.15em 0 0 .6em}
+.hero p{max-width:30rem;margin:2rem 0 2.4rem;font-size:1.05rem;color:#5b4b54}
+.arch{position:relative;justify-self:end;width:min(440px,100%)}
+.arch .frame{aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--pesca)}
+.arch .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.25)}
+.arch .badge{position:absolute;left:-60px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--salvia);display:grid;place-items:center;text-align:center;animation:spin 22s linear infinite}
+.arch .badge svg{width:100%;height:100%}
+.arch .badge text{font-family:var(--sans);font-size:9.5px;letter-spacing:3px;fill:var(--prugna);font-weight:600;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;left:50%;bottom:2rem;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--prugna)}
+
+/* MARQUEE */
+.marquee{border-block:1px solid rgba(111,84,98,.2);overflow:hidden;padding:1.4rem 0;background:var(--sabbia)}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--prugna)}
+.marquee span::after{content:"✦";font-style:normal;font-size:1rem;margin-left:3rem;color:#c49b7c}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:9rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:4.5rem}
+.sec-head h2{font-size:clamp(2.8rem,5.5vw,5rem)}
+.sec-head h2 .script{font-size:1.4em;display:inline-block;transform:translateY(.12em)}
+.sec-head p{max-width:24rem;color:#5b4b54}
+
+/* CHI SONO */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:center}
+.about .pics{position:relative;height:560px}
+.about .pics img{position:absolute;object-fit:cover;border-radius:6px}
+.about .pics .p1{width:68%;height:78%;left:0;top:0}
+.about .pics .p2{width:52%;aspect-ratio:1;border-radius:50%;right:0;bottom:0;border:10px solid var(--crema)}
+.about blockquote{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.2;font-weight:300;margin:1.5rem 0 2rem}
+.about blockquote b{font-style:italic;font-weight:400;color:var(--prugna)}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;color:#5b4b54;font-size:.95rem}
+.cred{margin-top:2.6rem;display:flex;gap:1.2rem;align-items:center;padding:1.2rem;border:1px solid rgba(111,84,98,.2);border-radius:999px;width:fit-content}
+.cred img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.cred small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--prugna)}
+
+/* SERVIZI */
+.services{background:var(--ink);color:var(--crema)}
+.services .eyebrow{color:var(--pesca)}
+.services .sec-head p{color:#cbbfc4}
+.svc-list{list-style:none;border-top:1px solid rgba(247,244,239,.2);position:relative}
+.svc{display:grid;grid-template-columns:90px 1fr 1fr 40px;gap:2rem;align-items:center;padding:2.2rem 0;border-bottom:1px solid rgba(247,244,239,.2);cursor:pointer;transition:.4s}
+.svc .n{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--pesca)}
+.svc h3{font-size:clamp(2rem,3.6vw,3.2rem);transition:.4s}
+.svc p{color:#cbbfc4;font-size:.95rem}
+.svc .arr{font-size:1.6rem;transition:.4s}
+.svc:hover h3{font-style:italic;transform:translateX(14px);color:var(--pesca)}
+.svc:hover .arr{transform:rotate(-45deg)}
+.hover-img{position:fixed;width:260px;height:320px;border-radius:999px 999px 0 0;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .3s,transform .3s;z-index:40}
+.hover-img.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hover-img img{width:100%;height:100%;object-fit:cover}
+
+/* METODO */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:2.4rem 2rem 2.4rem 0;border-top:1px solid var(--prugna);position:relative}
+.step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--prugna)}
+.step .k{font-family:var(--serif);font-size:4rem;font-style:italic;color:var(--pesca);line-height:1;margin-bottom:1rem;-webkit-text-stroke:1px var(--prugna);color:transparent}
+.step h4{font-family:var(--serif);font-size:1.7rem;font-weight:400;margin-bottom:.6rem}
+.step p{font-size:.92rem;color:#5b4b54}
+
+/* GALLERIA */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:90px;gap:1rem}
+.gallery figure{position:relative;overflow:hidden;border-radius:4px}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:1rem;bottom:1rem;background:var(--crema);padding:.4rem .9rem;border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--prugna)}
+.g1{grid-column:1/6;grid-row:span 6}.g2{grid-column:6/9;grid-row:span 4}.g3{grid-column:9/13;grid-row:span 5}
+.g4{grid-column:6/9;grid-row:span 4}.g5{grid-column:9/13;grid-row:span 3}.g6{grid-column:1/6;grid-row:span 2;background:var(--pesca);display:flex;align-items:center;justify-content:center}
+.g6 .script{font-size:3.4rem}
+
+/* RECENSIONI */
+.reviews{background:var(--pesca);text-align:center;overflow:hidden}
+.reviews .eyebrow{color:var(--ink)}
+.rv-stage{position:relative;min-height:330px;margin-top:3rem}
+.rv{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:.8s;max-width:900px;margin:0 auto}
+.rv.on{opacity:1;transform:none}
+.rv q{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.25;font-weight:300;font-style:italic;quotes:"“" "”"}
+.rv cite{display:block;margin-top:2rem;font-style:normal;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.stars{color:var(--prugna);letter-spacing:.3em;margin-bottom:1.4rem}
+.rv-dots{display:flex;gap:.7rem;justify-content:center;margin-top:2rem}
+.rv-dots button{width:34px;height:3px;border:0;background:rgba(59,46,53,.25);cursor:pointer;transition:.3s}
+.rv-dots button.on{background:var(--ink);width:60px}
+
+/* CONTATTI */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.contact h2{font-size:clamp(3rem,6vw,5.5rem)}
+.contact h2 .script{font-size:1.5em;display:block;margin-left:.8em;margin-top:-.2em}
+.contact .info{margin-top:2.4rem;display:grid;gap:1rem;font-size:.95rem}
+.contact .info a{display:flex;gap:1rem;align-items:center;border-bottom:1px solid rgba(111,84,98,.2);padding-bottom:1rem}
+.contact .info span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--prugna);width:90px}
+form{background:#fff;padding:3rem;border-radius:4px;box-shadow:0 30px 60px -30px rgba(59,46,53,.25)}
+.field{position:relative;margin-bottom:1.8rem}
+.field label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--prugna);margin-bottom:.5rem}
+.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid rgba(59,46,53,.3);background:transparent;padding:.6rem 0;font:inherit;color:var(--ink);outline:none;transition:.3s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--prugna)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:.85rem;color:var(--ink)}
+.chips input{display:none}
+.chips span{display:inline-block;padding:.45rem 1rem;border:1px solid rgba(59,46,53,.25);border-radius:999px;cursor:pointer;transition:.25s}
+.chips input:checked+span{background:var(--prugna);color:#fff;border-color:var(--prugna)}
+.wa-note{font-size:.78rem;color:#8a7a83;margin-top:1rem}
+
+footer{padding:3rem 0;border-top:1px solid rgba(111,84,98,.2);font-size:.78rem;color:#8a7a83}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer .logo{font-size:2rem}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .arch{justify-self:center;margin-top:2rem}
+  .arch .badge{left:-20px;width:110px;height:110px}
+  .svc{grid-template-columns:50px 1fr 30px}.svc p{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .gallery figure{grid-column:auto!important;grid-row:auto!important}
+  .about .pics{height:420px}
+  .about .cols{grid-template-columns:1fr}
+  section{padding:6rem 0}
+  form{padding:2rem}
+  .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:3rem}
+  .hero .script{margin-left:.3em}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#">Silvana</a>
+  <ul><li><a href="#chi-sono">Chi sono</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#metodo">Metodo</a></li><li><a href="#consulenze">Consulenze</a></li><li><a href="#contatti">Contatti</a></li></ul>
+  <a class="btn ghost" href="#contatti">Prenota</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <p class="eyebrow reveal">Consulente d'immagine &amp; personal shopper</p>
+    <h1 class="reveal">Piacere, <span class="script">Silvana</span></h1>
+    <p class="reveal">Ti aiuto a scoprire i colori, le forme e lo stile che mettono in risalto i tuoi punti di forza. Perché ci sono sempre.</p>
+    <div class="reveal" style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a class="btn" href="#contatti">Prenota una consulenza →</a>
+      <a class="btn ghost" href="#servizi">Scopri i servizi</a>
+    </div>
+  </div>
+  <div class="arch reveal">
+    <div class="frame"><img src="img/silvana.jpg" alt="Silvana Mascagni sorridente"></div>
+    <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75,75 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs><text><textPath href="#c">qui per valorizzarti · qui per valorizzarti ·</textPath></text></svg></div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track">
+  <span>Armocromia</span><span>Analisi del viso</span><span>Forme del corpo</span><span>Accessori</span><span>Personal shopper</span><span>Cambio armadio</span>
+  <span>Armocromia</span><span>Analisi del viso</span><span>Forme del corpo</span><span>Accessori</span><span>Personal shopper</span><span>Cambio armadio</span>
+</div></div>
+
+<section id="chi-sono"><div class="wrap about">
+  <div class="pics reveal">
+    <img class="p1" src="img/balance.jpg" alt="Silvana durante una consulenza">
+    <img class="p2" src="img/palette.jpg" alt="Palette di armocromia">
+  </div>
+  <div class="reveal">
+    <p class="eyebrow">Chi sono</p>
+    <blockquote>Amo ridere, il mio mondo è a <b>colori</b> e cerco il bello in tutto ciò che mi circonda.</blockquote>
+    <div class="cols">
+      <p>Scoprire l'<b>unicità</b> che risiede in ognuno di noi è la mia passione: è così che mi sono innamorata della consulenza d'immagine.</p>
+      <p>Prendermi cura di chi ho davanti, facendo scoprire nuovi lati di sé da <b>amare</b>: è proprio questo che mi entusiasma.</p>
+    </div>
+    <div class="cred">
+      <img src="img/diploma.jpg" alt="Diploma Italian Image Institute">
+      <div><small>Diploma Advanced · 2024</small>Consulente di immagine &amp; personal shopper<br><i>Italian Image Institute</i></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="servizi" class="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Servizi</p><h2>Cosa posso fare <span class="script" style="color:var(--pesca)">per te</span></h2></div>
+    <p>Ogni consulenza è su misura: in presenza o online, da sola o in un percorso completo.</p>
+  </div>
+  <ul class="svc-list">
+    <li class="svc" data-img="img/palette.jpg"><span class="n">01</span><h3>Armocromia</h3><p>Scopriamo la tua stagione e i colori “amici” che illuminano il tuo viso.</p><span class="arr">↗</span></li>
+    <li class="svc" data-img="img/viso.jpg"><span class="n">02</span><h3>Analisi del viso</h3><p>Forme e proporzioni per scegliere tagli, acconciature, occhiali e scolli.</p><span class="arr">↗</span></li>
+    <li class="svc" data-img="img/figura.jpg"><span class="n">03</span><h3>Forme del corpo</h3><p>Proporzioni, baricentro e volumi: i capi che esaltano la tua figura.</p><span class="arr">↗</span></li>
+    <li class="svc" data-img="img/accessori.jpg"><span class="n">04</span><h3>Accessori</h3><p>Con che logica sceglierli per esaltare i tuoi punti di forza.</p><span class="arr">↗</span></li>
+    <li class="svc" data-img="img/riordino.jpg"><span class="n">05</span><h3>Armadio &amp; shopping</h3><p>Nuove combinazioni con ciò che hai e acquisti consapevoli, insieme.</p><span class="arr">↗</span></li>
+  </ul>
+</div></section>
+<div class="hover-img" id="hoverImg"><img alt=""></div>
+
+<section id="metodo"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Come lavoro</p><h2>Un percorso <span class="script">gentile</span></h2></div>
+    <p>Un approccio accogliente e mai giudicante, con consigli pratici da usare subito.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="k">01</div><h4>Ci conosciamo</h4><p>Mi scrivi su WhatsApp e parliamo di te, del tuo stile e di cosa desideri.</p></div>
+    <div class="step reveal"><div class="k">02</div><h4>L'analisi</h4><p>Colori, viso e figura: ti spiego cosa analizzo e perché, passo per passo.</p></div>
+    <div class="step reveal"><div class="k">03</div><h4>I consigli</h4><p>Linee guida chiare e una scheda personale da portare sempre con te.</p></div>
+    <div class="step reveal"><div class="k">04</div><h4>Lo stile</h4><p>Armadio e shopping: mettiamo in pratica tutto, insieme.</p></div>
+  </div>
+</div></section>
+
+<section id="consulenze" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">Le consulenze</p><h2>Dal vivo, <span class="script">con te</span></h2></div>
+    <p>Momenti reali di lavoro: metro, palette, tessuti e tante scoperte.</p>
+  </div>
+  <div class="gallery">
+    <figure class="g1 reveal"><img src="img/viso.jpg" alt=""><figcaption>Analisi del viso</figcaption></figure>
+    <figure class="g2 reveal"><img src="img/balance.jpg" alt=""><figcaption>Balance point</figcaption></figure>
+    <figure class="g3 reveal"><img src="img/figura.jpg" alt=""><figcaption>Forme del corpo</figcaption></figure>
+    <figure class="g4 reveal"><img src="img/accessori.jpg" alt=""><figcaption>Accessori</figcaption></figure>
+    <figure class="g5 reveal"><img src="img/riordino.jpg" alt=""><figcaption>Armocromia</figcaption></figure>
+    <figure class="g6 reveal"><span class="script">grazie!</span></figure>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <p class="eyebrow">Dicono di me</p>
+  <div class="rv-stage" id="rvStage">
+    <div class="rv on"><div class="stars">★★★★★</div><q>Con lei impari a riconoscere i colori che ti valorizzano davvero, ma soprattutto a guardarti con occhi diversi, più consapevoli e più gentili.</q><cite>Recensione Google</cite></div>
+    <div class="rv"><div class="stars">★★★★★</div><q>Il mio armadio lo sento sempre più mio e guardandomi allo specchio mi vedo sempre più bella!</q><cite>Recensione Google</cite></div>
+    <div class="rv"><div class="stars">★★★★★</div><q>Ha questo dono meraviglioso di metterti sin da subito a tuo agio e di farti sentire capita e ascoltata.</q><cite>E. · Armocromia, viso e figura</cite></div>
+    <div class="rv"><div class="stars">★★★★★</div><q>Non è necessario essere appassionata di moda, anzi! Silvana ti dona gli strumenti per navigare nel mondo fashion con efficacia e consapevolezza.</q><cite>L. · Recensione Google</cite></div>
+    <div class="rv"><div class="stars">★★★★★</div><q>Mi sono sentita bella e per la prima volta apprezzo i complimenti perché mi sento esattamente come mi dicono!</q><cite>Messaggio di una cliente</cite></div>
+  </div>
+  <div class="rv-dots" id="rvDots"></div>
+</div></section>
+
+<section id="contatti"><div class="wrap contact">
+  <div class="reveal">
+    <p class="eyebrow">Contatti</p>
+    <h2>Iniziamo <span class="script">insieme?</span></h2>
+    <p style="margin-top:1.5rem;max-width:26rem;color:#5b4b54">Raccontami qualcosa di te: ti rispondo su WhatsApp per fissare la tua consulenza.</p>
+    <div class="info">
+      <a href="#"><span>WhatsApp</span>+39 000 000 0000</a>
+      <a href="https://www.instagram.com/silvana_mascagni" target="_blank" rel="noopener"><span>Instagram</span>@silvana_mascagni</a>
+      <a href="#"><span>Zona</span>In presenza e online</a>
+    </div>
+  </div>
+  <form class="reveal" id="waForm">
+    <div class="field"><label for="nome">Il tuo nome</label><input id="nome" required placeholder="Come ti chiami?"></div>
+    <div class="field"><label>Ti interessa</label>
+      <div class="chips">
+        <label><input type="checkbox" name="s" value="Armocromia"><span>Armocromia</span></label>
+        <label><input type="checkbox" name="s" value="Analisi del viso"><span>Viso</span></label>
+        <label><input type="checkbox" name="s" value="Forme del corpo"><span>Corpo</span></label>
+        <label><input type="checkbox" name="s" value="Accessori"><span>Accessori</span></label>
+        <label><input type="checkbox" name="s" value="Armadio e shopping"><span>Armadio &amp; shopping</span></label>
+      </div>
+    </div>
+    <div class="field"><label for="msg">Messaggio</label><textarea id="msg" rows="3" placeholder="Raccontami cosa desideri…"></textarea></div>
+    <button class="btn" type="submit">Scrivimi su WhatsApp →</button>
+    <p class="wa-note">Si aprirà WhatsApp con il tuo messaggio già pronto.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span class="logo">Silvana</span><span>© 2026 Silvana Mascagni · Consulente d'immagine</span><span>Boceto A · Atelier</span></div></footer>
+
+<script>
+const WA_NUMBER = '390000000000'; // TODO: numero WhatsApp di Silvana
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// hover image on services
+const hi=document.getElementById('hoverImg'),him=hi.querySelector('img');
+document.querySelectorAll('.svc').forEach(s=>{
+  s.addEventListener('mouseenter',()=>{him.src=s.dataset.img;hi.classList.add('on')});
+  s.addEventListener('mouseleave',()=>hi.classList.remove('on'));
+  s.addEventListener('mousemove',e=>{hi.style.left=e.clientX+'px';hi.style.top=e.clientY+'px'});
+});
+// reviews slider
+const rvs=[...document.querySelectorAll('.rv')],dots=document.getElementById('rvDots');let ri=0;
+rvs.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>show(i);dots.appendChild(b)});
+function show(i){ri=i;rvs.forEach((r,j)=>r.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+show(0);setInterval(()=>show((ri+1)%rvs.length),6000);
+// whatsapp form
+document.getElementById('waForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=document.getElementById('nome').value.trim();
+  const s=[...document.querySelectorAll('input[name=s]:checked')].map(i=>i.value).join(', ');
+  const m=document.getElementById('msg').value.trim();
+  let t=`Ciao Silvana! Sono ${nome}.`; if(s)t+=`\nMi interessa: ${s}.`; if(m)t+=`\n${m}`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`,'_blank');
+});
+</script>
+</body>
+</html>

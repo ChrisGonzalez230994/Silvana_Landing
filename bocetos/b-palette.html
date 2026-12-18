@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto B · Palette — Silvana Mascagni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F7F5F1; --pesca:#ECD2B2; --salvia:#C9DAD6; --sabbia:#E2DAD0; --prugna:#6F5462; --ink:#4A3A43;
+  --accent:var(--pesca);
+  --sans:'Quicksand',system-ui,sans-serif; --script:'Allura',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;color:var(--prugna);line-height:.9}
+.light{font-weight:300;letter-spacing:.08em}
+.btn{display:inline-block;padding:.95rem 2rem;border-radius:999px;background:var(--prugna);color:#fff;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:.3s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(111,84,98,.6)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--prugna);margin-bottom:1rem}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:30;background:rgba(247,245,241,.9);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:78px}
+nav .logo{font-family:var(--script);font-size:2.3rem;color:var(--prugna)}
+nav ul{display:flex;gap:2rem;list-style:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+nav .dots{display:flex;gap:6px}
+nav .dots i{width:12px;height:12px;border-radius:50%;display:block}
+
+/* HERO */
+.hero{position:relative;min-height:calc(100vh - 78px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding:3rem 0 5rem}
+.hero h1{font-weight:300;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.05;letter-spacing:.06em}
+.hero h1 .script{display:block;font-size:2.3em;margin:.05em 0 0 .4em}
+.hero p{max-width:28rem;margin:1.6rem 0 2.2rem;font-size:1.02rem}
+.circles{position:relative;aspect-ratio:1;width:100%}
+.circles .blob{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;left:4%;bottom:4%;background:var(--accent);transition:background .8s}
+.circles .photo{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;right:2%;top:2%;overflow:hidden;box-shadow:0 30px 60px -25px rgba(74,58,67,.5);border:6px solid var(--crema)}
+.circles .photo img{width:100%;height:100%;object-fit:cover}
+.circles .photo2{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;left:0;top:14%;overflow:hidden;border:6px solid var(--crema);animation:float 6s ease-in-out infinite}
+.circles .photo2 img{width:100%;height:100%;object-fit:cover}
+.circles .say{position:absolute;left:18%;bottom:22%;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:300}
+.circles .say .script{font-size:2.2em;display:block;margin-top:-.2em}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+.seasons{display:flex;gap:.8rem;align-items:center;margin-top:2.4rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.seasons button{width:38px;height:38px;border-radius:50%;border:3px solid var(--crema);box-shadow:0 0 0 1px rgba(74,58,67,.2);cursor:pointer;transition:.3s;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0}
+.seasons button i{display:block}
+.seasons button:hover,.seasons button.on{transform:scale(1.18);box-shadow:0 0 0 2px var(--prugna)}
+.seasons small{margin-left:.6rem;color:var(--prugna);font-weight:600;min-width:120px}
+
+/* SECTIONS layout like IG: vertical line + dots */
+section{padding:7rem 0;position:relative}
+.lined{position:relative;padding-right:3rem}
+.lined::before{content:"";position:absolute;right:0;top:0;bottom:-2rem;width:1px;background:var(--prugna)}
+.lined::after{content:"";position:absolute;right:-6px;top:0;width:13px;height:13px;border-radius:50%;background:var(--prugna)}
+.hline{position:relative;padding-bottom:2rem}
+.hline::before{content:"";position:absolute;left:-10vw;right:0;bottom:0;height:1px;background:var(--prugna)}
+.hline::after{content:"";position:absolute;right:-6px;bottom:-6px;width:13px;height:13px;border-radius:50%;background:var(--prugna)}
+
+.intro{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center}
+.intro .big{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:300;line-height:1.5;letter-spacing:.08em;text-align:justify}
+.intro .big b{font-weight:700}
+.intro .circleTitle{position:relative;aspect-ratio:1;max-width:460px}
+.intro .circleTitle .bg{position:absolute;inset:8% 0 0 8%;border-radius:50%;background:var(--sabbia)}
+.intro .circleTitle img{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;object-fit:cover;right:0;top:0;border:6px solid var(--crema)}
+.intro .circleTitle h2{position:absolute;left:14%;top:48%;font-weight:300;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:.06em;line-height:1}
+.intro .circleTitle h2 .script{font-size:2em;display:block;margin-left:.3em}
+
+/* SERVIZI */
+.services{background:#fff;border-radius:48px;margin:0 2vw}
+.head{text-align:center;max-width:640px;margin:0 auto 4rem}
+.head h2{font-weight:300;font-size:clamp(2rem,4vw,3rem);letter-spacing:.06em;line-height:1.1}
+.head h2 .script{font-size:1.9em;display:inline-block;transform:translateY(.18em)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:var(--crema);border-radius:28px;padding:2.2rem;position:relative;overflow:hidden;transition:.4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(74,58,67,.4)}
+.card .orb{width:86px;height:86px;border-radius:50%;margin-bottom:1.6rem;overflow:hidden;position:relative}
+.card .orb img{width:100%;height:100%;object-fit:cover}
+.card .orb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px var(--c)}
+.card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--c);right:-90px;top:-90px;opacity:.55;transition:.6s}
+.card:hover::before{transform:scale(1.4)}
+.card h3{font-weight:600;font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.card p{font-size:.93rem}
+.card ul{list-style:none;margin-top:1rem;font-size:.82rem;color:var(--prugna)}
+.card ul li::before{content:"● ";font-size:.6rem;vertical-align:middle}
+.card.feature{grid-column:span 1;background:var(--prugna);color:#fff}
+.card.feature h3,.card.feature ul{color:#fff}
+.card.feature .script{color:var(--pesca);font-size:3.4rem;display:block;margin-bottom:1rem}
+
+/* METODO timeline */
+.timeline{position:relative;max-width:900px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--prugna)}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3.5rem;position:relative}
+.tl::after{content:"";position:absolute;left:50%;top:.6rem;width:15px;height:15px;border-radius:50%;background:var(--crema);border:2px solid var(--prugna);transform:translateX(-50%)}
+.tl .side{text-align:right}
+.tl:nth-child(even) .side{grid-column:2;text-align:left}
+.tl .n{font-family:var(--script);font-size:3.4rem;color:var(--prugna);line-height:1}
+.tl h4{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;margin:.3rem 0}
+
+/* GALLERY circles strip */
+.strip{display:flex;gap:1.4rem;overflow-x:auto;padding:1rem 5vw 2rem;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 300px;scroll-snap-align:center;text-align:center}
+.strip figure .ph{aspect-ratio:3/4;border-radius:999px;overflow:hidden;margin-bottom:1rem}
+.strip figure:nth-child(even) .ph{border-radius:24px}
+.strip img{width:100%;height:100%;object-fit:cover;transition:1s}
+.strip figure:hover img{transform:scale(1.07)}
+.strip figcaption{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* REVIEWS */
+.reviews{background:linear-gradient(180deg,var(--crema),#F6E6D8 40%,var(--crema))}
+.rv-wrap{columns:3;column-gap:1.6rem}
+.rv{break-inside:avoid;background:#fff;border-radius:22px;padding:2rem;margin-bottom:1.6rem;position:relative;box-shadow:0 20px 40px -30px rgba(74,58,67,.4)}
+.rv::before{content:"“";position:absolute;top:-1.4rem;left:1.2rem;font-size:5rem;line-height:1;color:#D9A98C;font-family:Georgia,serif}
+.rv .who{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;font-size:.78rem;letter-spacing:.1em}
+.rv .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600}
+.rv .st{color:#E0A34A;letter-spacing:.2em;font-size:.85rem}
+.rv p{font-size:.93rem}
+
+/* CONTACT */
+.contact{background:var(--salvia);border-radius:48px;margin:0 2vw 2vw;padding:6rem 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:center}
+.contact h2{font-weight:300;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:.06em;line-height:1.1}
+.contact h2 .script{display:block;font-size:2em;margin-left:.5em}
+form{background:var(--crema);border-radius:32px;padding:2.6rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f{margin-bottom:1.2rem}
+.f label{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem;color:var(--prugna)}
+.f input,.f select,.f textarea{width:100%;padding:.9rem 1.2rem;border-radius:16px;border:1px solid rgba(74,58,67,.15);background:#fff;font:inherit;letter-spacing:.02em;color:var(--ink);outline:none;transition:.25s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--prugna);box-shadow:0 0 0 4px rgba(111,84,98,.12)}
+.wa{display:flex;align-items:center;gap:.8rem}
+.wa svg{width:18px;height:18px;fill:currentColor}
+
+footer{text-align:center;padding:3rem 0 4rem;font-size:.78rem;letter-spacing:.14em}
+footer .logo{font-family:var(--script);font-size:3rem;color:var(--prugna);display:block;letter-spacing:0}
+
+.float-wa{position:fixed;right:1.6rem;bottom:1.6rem;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);z-index:40}
+.float-wa svg{width:28px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(30px) scale(.98);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.intro,.contact .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .rv-wrap{columns:1}
+  .timeline::before,.tl::after{left:8px}
+  .tl{grid-template-columns:1fr;padding-left:2.4rem;gap:0}
+  .tl .side,.tl:nth-child(even) .side{grid-column:1;text-align:left}
+  .row{grid-template-columns:1fr}
+  section{padding:5rem 0}
+  .intro .big{text-align:left;font-size:1.25rem}
+  .lined{padding-right:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">Silvana</a>
+  <ul><li><a href="#chi-sono">Chi sono</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#metodo">Come lavoro</a></li><li><a href="#consulenze">Consulenze</a></li><li><a href="#recensioni">Dicono di me</a></li></ul>
+  <a class="btn" href="#contatti">Prenota</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div class="reveal">
+    <span class="tag">Consulente d'immagine &amp; personal shopper</span>
+    <h1 class="light">Il tuo mondo <span class="script">a colori</span></h1>
+    <p>Armocromia, analisi del viso e della figura, stile personale. Ti accompagno a scoprire i colori e le forme che ti valorizzano davvero.</p>
+    <a class="btn" href="#contatti">Prenota una consulenza</a>
+    <div class="seasons" id="seasons">
+      <button data-c="#F3C9A8" data-n="Primavera" title="Primavera"><i style="background:#F3C9A8"></i><i style="background:#9BC9A0"></i><i style="background:#F5D76E"></i><i style="background:#E98B78"></i></button>
+      <button data-c="#C9D5E3" data-n="Estate" title="Estate"><i style="background:#C9D5E3"></i><i style="background:#D8A8BC"></i><i style="background:#9FB7C9"></i><i style="background:#B8A6CF"></i></button>
+      <button data-c="#E3B98B" data-n="Autunno" title="Autunno"><i style="background:#E3B98B"></i><i style="background:#A9622E"></i><i style="background:#7C7A3A"></i><i style="background:#C98B3B"></i></button>
+      <button data-c="#C7C3D9" data-n="Inverno" title="Inverno"><i style="background:#C7C3D9"></i><i style="background:#1F2A5A"></i><i style="background:#B3164B"></i><i style="background:#0E6B5C"></i></button>
+      <small id="seasonName">Che stagione sei?</small>
+    </div>
+  </div>
+  <div class="circles reveal">
+    <div class="blob" id="blob"></div>
+    <div class="photo"><img src="img/silvana.jpg" alt="Silvana Mascagni"></div>
+    <div class="photo2"><img src="img/palette.jpg" alt="Palette armocromia"></div>
+    <div class="say light">Piacere,<span class="script">Silvana</span></div>
+  </div>
+</header>
+
+<section id="chi-sono"><div class="wrap intro">
+  <div class="circleTitle reveal">
+    <div class="bg"></div>
+    <img src="img/diploma.jpg" alt="Diploma Italian Image Institute">
+    <h2 class="light">il valore della <span class="script">professionalità</span></h2>
+  </div>
+  <div>
+    <p class="big lined reveal">Amo ridere, il mio mondo è a <b>colori</b> e cerco il bello in tutto ciò che mi circonda.</p>
+    <p class="big hline reveal" style="margin-top:3rem">Scoprire l'<b>unicità</b> che risiede in ognuno di noi è la mia passione: è così che mi sono innamorata della consulenza d'immagine.</p>
+    <p class="reveal" style="margin-top:2rem;font-size:.95rem">Mi sono diplomata presso l'<b>Italian Image Institute</b> di Rossella Migliaccio — Diploma di consulente di immagine &amp; personal shopper, livello Advanced (2024).</p>
+  </div>
+</div></section>
+
+<section id="servizi" class="services"><div class="wrap">
+  <div class="head reveal"><span class="tag">Servizi</span><h2 class="light">qui per <span class="script">valorizzarti</span></h2></div>
+  <div class="grid">
+    <article class="card reveal" style="--c:var(--pesca)"><div class="orb"><img src="img/palette.jpg" alt=""></div><h3>Armocromia</h3><p>Scopriamo la tua stagione con i drappi e i colori “amici” che illuminano il tuo viso.</p><ul><li>Analisi con teli colore</li><li>Palette personale</li></ul></article>
+    <article class="card reveal" style="--c:var(--salvia)"><div class="orb"><img src="img/viso.jpg" alt=""></div><h3>Analisi del viso</h3><p>Forme e proporzioni per scegliere tagli di capelli, scolli, occhiali e gioielli.</p><ul><li>Facial shape</li><li>Balance point</li></ul></article>
+    <article class="card reveal" style="--c:var(--sabbia)"><div class="orb"><img src="img/figura.jpg" alt=""></div><h3>Forme del corpo</h3><p>Proporzioni, baricentro e volumi della figura: i capi e i tagli che ti esaltano.</p><ul><li>Body shape</li><li>Linee guida pratiche</li></ul></article>
+    <article class="card reveal" style="--c:var(--salvia)"><div class="orb"><img src="img/accessori.jpg" alt=""></div><h3>Accessori</h3><p>Come utilizzare gli accessori per esaltare i punti di forza e con che logica sceglierli.</p></article>
+    <article class="card reveal" style="--c:var(--pesca)"><div class="orb"><img src="img/riordino.jpg" alt=""></div><h3>Armadio &amp; shopping</h3><p>Nuove combinazioni con quello che hai già e una sessione di shopping a colpo sicuro.</p></article>
+    <article class="card feature reveal" style="--c:#8a6a7a"><span class="script">percorso completo</span><h3>Colori, forme e stile</h3><ul><li>Armocromia</li><li>Viso e figura</li><li>Stile personale</li></ul><a class="btn" style="background:var(--pesca);color:var(--ink);margin-top:1.4rem" href="#contatti">Chiedi info</a></article>
+  </div>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <div class="head reveal"><span class="tag">Come lavoro</span><h2 class="light">passo dopo <span class="script">passo</span></h2></div>
+  <div class="timeline">
+    <div class="tl reveal"><div class="side"><div class="n">uno</div><h4>Ci conosciamo</h4><p>Mi scrivi su WhatsApp, mi racconti di te e scegliamo insieme la consulenza giusta.</p></div></div>
+    <div class="tl reveal"><div class="side"><div class="n">due</div><h4>L'incontro</h4><p>In presenza o online. Ti spiego cosa analizzo e perché, in un clima accogliente e mai giudicante.</p></div></div>
+    <div class="tl reveal"><div class="side"><div class="n">tre</div><h4>Le scoperte</h4><p>Colori, forme e proporzioni: ti mostro in pratica come applicare ogni consiglio.</p></div></div>
+    <div class="tl reveal"><div class="side"><div class="n">quattro</div><h4>Il tuo stile</h4><p>Ti porti a casa linee guida chiare per l'armadio e per lo shopping consapevole.</p></div></div>
+  </div>
+</div></section>
+
+<section id="consulenze" style="padding-top:2rem">
+  <div class="wrap head reveal"><span class="tag">Le consulenze</span><h2 class="light">momenti <span class="script">dal vivo</span></h2></div>
+  <div class="strip">
+    <figure><div class="ph"><img src="img/viso.jpg" alt=""></div><figcaption>Analisi del viso</figcaption></figure>
+    <figure><div class="ph"><img src="img/balance.jpg" alt=""></div><figcaption>Balance point</figcaption></figure>
+    <figure><div class="ph"><img src="img/figura.jpg" alt=""></div><figcaption>Forme del corpo</figcaption></figure>
+    <figure><div class="ph"><img src="img/accessori.jpg" alt=""></div><figcaption>Accessori</figcaption></figure>
+    <figure><div class="ph"><img src="img/riordino.jpg" alt=""></div><figcaption>Riordino post consulenza</figcaption></figure>
+  </div>
+</section>
+
+<section id="recensioni" class="reviews"><div class="wrap">
+  <div class="head reveal"><span class="tag">Dicono di me</span><h2 class="light">messaggi che portano <span class="script">gioia</span></h2></div>
+  <div class="rv-wrap">
+    <div class="rv reveal"><div class="st">★★★★★</div><p>Con lei impari a riconoscere i colori che ti valorizzano davvero, ma soprattutto a guardarti con occhi diversi, più consapevoli e più gentili.</p><div class="who"><span class="av" style="background:#B98A73">G</span>Recensione Google</div></div>
+    <div class="rv reveal"><div class="st">★★★★★</div><p>Ho fatto anche la consulenza di facial e body shape che consiglio a tutti. Silvana è stata veramente una guida chiara e professionale.</p><div class="who"><span class="av" style="background:#E8741E">E</span>Armocromia, viso e figura</div></div>
+    <div class="rv reveal"><div class="st">★★★★★</div><p>Adesso quando apro l'armadio trovo vestiti che mi piacciono e che mi valorizzano. Grazie di cuore 🤍</p><div class="who"><span class="av" style="background:var(--prugna)">♥</span>Messaggio di una cliente</div></div>
+    <div class="rv reveal"><div class="st">★★★★★</div><p>La consulenza è stata piacevole e divertente, Silvana è stata scrupolosa e attenta. Consiglio di provare questa esperienza con lei!</p><div class="who"><span class="av" style="background:#6B8798">A</span>Armocromia</div></div>
+    <div class="rv reveal"><div class="st">★★★★★</div><p>Non è necessario essere appassionata di moda, anzi! Silvana ti dona gli strumenti per navigare nel mondo fashion con efficacia e consapevolezza.</p><div class="who"><span class="av" style="background:#B5175C">L</span>Recensione Google</div></div>
+    <div class="rv reveal"><div class="st">★★★★★</div><p>Mi ha aiutato ad acquistare sicurezza nel fare shopping in modo consapevole… un valido aiuto per le persone un po' “indecise” come me ☺️</p><div class="who"><span class="av" style="background:#1D7FC1">C</span>Armocromia</div></div>
+  </div>
+</div></section>
+
+<section id="contatti" class="contact"><div class="wrap">
+  <div class="reveal">
+    <span class="tag">Contatti</span>
+    <h2 class="light">Prenota la tua <span class="script">consulenza</span></h2>
+    <p style="margin-top:1.4rem;max-width:26rem">Compila il modulo: si aprirà WhatsApp con il tuo messaggio già scritto. Ti rispondo al più presto!</p>
+    <p style="margin-top:1.6rem;font-size:.85rem;letter-spacing:.14em">📍 In presenza e online · <a href="https://www.instagram.com/silvana_mascagni" target="_blank" rel="noopener"><b>@silvana_mascagni</b></a></p>
+  </div>
+  <form id="waForm" class="reveal">
+    <div class="row">
+      <div class="f"><label for="nome">Nome</label><input id="nome" required placeholder="Il tuo nome"></div>
+      <div class="f"><label for="mod">Modalità</label><select id="mod"><option>In presenza</option><option>Online</option><option>Non so ancora</option></select></div>
+    </div>
+    <div class="f"><label for="serv">Servizio</label><select id="serv"><option>Armocromia</option><option>Analisi del viso</option><option>Forme del corpo</option><option>Accessori</option><option>Armadio &amp; shopping</option><option>Percorso completo</option></select></div>
+    <div class="f"><label for="msg">Raccontami di te</label><textarea id="msg" rows="3" placeholder="Cosa ti piacerebbe scoprire?"></textarea></div>
+    <button class="btn wa" type="submit"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Invia su WhatsApp</button>
+  </form>
+</div></section>
+
+<footer><span class="logo">Silvana</span>© 2026 Silvana Mascagni · Consulente d'immagine &amp; personal shopper · Boceto B · Palette</footer>
+
+<a class="float-wa" href="#contatti" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+const WA_NUMBER = '390000000000'; // TODO: numero WhatsApp di Silvana
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// season palette changes hero blob
+const blob=document.getElementById('blob'),sn=document.getElementById('seasonName');
+document.querySelectorAll('#seasons button').forEach(b=>b.addEventListener('mouseenter',()=>{
+  document.querySelectorAll('#seasons button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  blob.style.background=b.dataset.c;sn.textContent=b.dataset.n;
+}));
+document.getElementById('waForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  let t=`Ciao Silvana! Sono ${v('nome')}.\nMi interessa: ${v('serv')} (${v('mod')}).`;
+  if(v('msg'))t+=`\n${v('msg')}`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`,'_blank');
+});
+</script>
+</body>
+</html>
